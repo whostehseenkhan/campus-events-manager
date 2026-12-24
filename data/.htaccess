@@ -1,5 +1,9 @@
+ task1-arrays
+Require all denied
+
  task2-storage
 Require all denied
 
 Deny from all
+ main
  main
