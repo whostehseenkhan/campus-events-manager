@@ -17,5 +17,12 @@ function redirect(string $url): never
 function formatDate(string $iso): string
 {
     $date = DateTimeImmutable::createFromFormat("!Y-m-d", $iso);
+ task1-arrays
     return $date && $date->format("Y-m-d") === $iso ? $date->format("d M Y") : $iso;
 }
+
+    return $date && $date->format("Y-m-d") === $iso
+        ? $date->format("d M Y")
+        : $iso;
+}
+ main
