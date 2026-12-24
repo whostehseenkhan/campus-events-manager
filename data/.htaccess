@@ -1,1 +1,5 @@
+ task2-storage
+Require all denied
+
 Deny from all
+ main
