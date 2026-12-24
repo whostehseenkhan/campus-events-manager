@@ -1,11 +1,26 @@
 <?php
 declare(strict_types=1);
+task4-add
+
+
+ main
 require __DIR__ . "/includes/functions.php";
 require __DIR__ . "/includes/storage.php";
 
 const CATEGORIES = ["Workshop", "Talk", "Competition", "Social"];
 
 $events = loadEvents();
+ task4-add
+$today = date("Y-m-d");
+$category = in_array($_GET["category"] ?? "", CATEGORIES, true)
+    ? (string) $_GET["category"]
+    : "";
+$q = trim((string) ($_GET["q"] ?? ""));
+
+$shown = array_filter($events, function (array $ev) use ($category, $q): bool {
+    if ($category !== "" && $ev["category"] !== $category) {
+        return false;
+    }
 
 $category = in_array($_GET["category"] ?? "", CATEGORIES, true) ? $_GET["category"] : "";
 $when = in_array($_GET["when"] ?? "", ["upcoming", "past"], true) ? $_GET["when"] : "all";
@@ -22,11 +37,17 @@ $shown = array_filter($events, function (array $ev) use ($category, $when, $q, $
     if ($when === "past" && $ev["date"] >= $today) {
         return false;
     }
+ main
     if ($q !== "" && stripos($ev["title"] . " " . $ev["place"], $q) === false) {
         return false;
     }
     return true;
 });
+ task4-add
+
+$messages = [
+    "added" => "The event was added.",
+    
 usort($shown, fn (array $a, array $b) => $a["date"] <=> $b["date"]);
 
 $upcoming = array_filter($events, fn (array $ev) => $ev["date"] >= $today);
@@ -37,6 +58,7 @@ $messages = [
     "added" => "The event was added.",
     "deleted" => "The event was deleted.",
     "notfound" => "That event does not exist.",
+ main
 ];
 $flash = $messages[$_GET["msg"] ?? ""] ?? null;
 
@@ -48,6 +70,37 @@ require __DIR__ . "/includes/header.php";
 <?php if ($flash): ?>
   <div class="flash"><?= e($flash) ?></div>
 <?php endif; ?>
+
+task4-add
+<form class="card" method="get" action="events.php">
+  <label for="q">Search</label>
+  <input id="q" name="q" value="<?= e($q) ?>">
+
+  <label for="category">Category</label>
+  <select id="category" name="category">
+    <option value="">All</option>
+    <?php foreach (CATEGORIES as $c): ?>
+      <option value="<?= e($c) ?>"<?= $c === $category ? " selected" : "" ?>><?= e($c) ?></option>
+    <?php endforeach; ?>
+  </select>
+
+  <button type="submit">Filter</button>
+</form>
+
+<p><a class="btn" href="add.php">Add an event</a></p>
+
+<?php foreach ($shown as $ev): ?>
+  <article class="card">
+    <h3><?= e((string) $ev["title"]) ?></h3>
+    <p><?= e((string) $ev["category"]) ?> · <?= e((string) $ev["date"]) ?> · <?= e((string) $ev["place"]) ?></p>
+  </article>
+<?php endforeach; ?>
+
+<?php if (count($shown) === 0): ?>
+  <p>No events match your filters.</p>
+<?php endif; ?>
+
+<?php require __DIR__ . "/includes/footer.php"; ?>
 
 <div class="stats">
   <div class="stat"><strong><?= count($events) ?></strong>events</div>
@@ -111,3 +164,4 @@ require __DIR__ . "/includes/header.php";
   <?php endif; ?>
 </table>
 <?php require __DIR__ . "/includes/footer.php"; ?>
+ main

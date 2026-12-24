@@ -65,6 +65,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $errors[] = "Description must be 300 characters or fewer.";
     }
 
+ task6-upload
     $poster = null;
     $file = $_FILES["poster"] ?? null;
 
@@ -103,6 +104,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         }
     }
 
+
+ main
     if ($errors === []) {
         $events = loadEvents();
         $events[] = [
@@ -114,7 +117,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             "seats" => $seats,
             "email" => $email,
             "description" => $description,
+ task6-upload
             "poster" => $poster,
+
+            "poster" => null,
+ main
         ];
 
         if (!saveEvents($events)) {
@@ -170,8 +177,12 @@ require __DIR__ . "/includes/header.php";
   <label for="description">Description</label>
   <textarea id="description" name="description" rows="5" maxlength="300"><?= e($old["description"]) ?></textarea>
 
+ task6-upload
   <label for="poster">Poster</label>
   <input id="poster" name="poster" type="file" accept="image/jpeg,image/png,image/webp">
+
+  <!-- UPLOAD-FIELD -->
+
 
   <button type="submit">Add event</button>
   <a class="btn secondary" href="events.php">Cancel</a>

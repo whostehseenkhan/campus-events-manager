@@ -5,6 +5,7 @@
 3. **Why use Post-Redirect-Get?** Redirect after a successful save to prevent duplicate submissions on refresh.
 4. **Why escape output?** Use `e()` with HTML output to prevent stored or submitted text from becoming executable HTML.
 5. **How is the event stored?** Build a complete event array with `poster => null`, use `nextId()` and `saveEvents()`, then redirect to `events.php?msg=added`.
+ task6-upload
 
 ## Task 6: upload
 
@@ -19,3 +20,5 @@
 2. **Why use a random filename?** It prevents collisions and avoids using an attacker-controlled original name.
 3. **Why restrict the uploads directory?** Directory restrictions reduce exposure and block scripts from running.
 4. **Why validate the real file content?** Browser MIME values and extensions can be forged, so `finfo` and `getimagesize()` verify the actual image.
+
+ main
