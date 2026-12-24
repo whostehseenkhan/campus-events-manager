@@ -1,3 +1,6 @@
+ task6-upload
+[]
+
  task2-storage
 [
   { "id": 1, "title": "Orientation Day Meetup", "category": "Social", "date": "2026-10-20", "place": "Main Lawn", "seats": 200, "email": "society@example.edu", "description": "Meet the Tech Society team and learn how to join.", "poster": null },
@@ -9,4 +12,5 @@
 ]
 
 []
+ main
  main

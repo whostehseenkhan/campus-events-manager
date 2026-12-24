@@ -1,3 +1,6 @@
+ task6-upload
+Deny from all
+
  task1-arrays
 Require all denied
 
@@ -5,5 +8,6 @@ Require all denied
 Require all denied
 
 Deny from all
+ main
  main
  main
