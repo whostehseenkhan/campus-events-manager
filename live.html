@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Events · Campus Events</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <h1>Campus Events Manager</h1>
+  <nav>
+    <a href="arrays.php">Arrays</a>
+    <a href="events.php">Events</a>
+    <a href="add.php">Add event</a>
+    <a href="live.html" class="active">Live (fetch)</a>
+  </nav>
+</header>
+<main class="page">
+  <h2>Live events</h2>
+
+  <label for="category">Category</label>
+  <select id="category">
+    <option value="">All</option>
+    <option value="Workshop">Workshop</option>
+    <option value="Talk">Talk</option>
+    <option value="Competition">Competition</option>
+    <option value="Social">Social</option>
+  </select>
+  <button id="reload" type="button">Reload</button>
+  <p id="status" role="status">Loading upcoming events...</p>
+  <div id="list" class="cards"></div>
+</main>
+<footer class="site-footer">CIT331 Lab 9</footer>
+
+<script>
+const categorySelect = document.getElementById("category");
+const reloadButton = document.getElementById("reload");
+const statusElement = document.getElementById("status");
+const listElement = document.getElementById("list");
+
+async function loadEvents() {
+  statusElement.textContent = "Loading upcoming events...";
+  listElement.replaceChildren();
+
+  try {
+    let url = "api/events.php?when=upcoming";
+    if (categorySelect.value !== "") {
+      url += "&category=" + encodeURIComponent(categorySelect.value);
+    }
+
+    const response = await fetch(url);
+    if (!response.ok) {
+      throw new Error("Request failed: " + response.status);
+    }
+
+    const data = await response.json();
+    statusElement.textContent = data.count + " upcoming event" + (data.count === 1 ? "" : "s");
+
+    for (const event of data.events) {
+      const card = document.createElement("article");
+      card.className = "card";
+
+      const fields = [
+        ["Title", event.title],
+        ["Category", event.category],
+        ["Date", event.date],
+        ["Place", event.place],
+        ["Seats", event.seats],
+        ["Email", event.email],
+        ["Description", event.description],
+        ["Poster", event.poster],
+        ["ID", event.id],
+      ];
+
+      for (const [label, value] of fields) {
+        const row = document.createElement("p");
+        const strong = document.createElement("strong");
+        strong.textContent = label + ": ";
+        row.append(strong, document.createTextNode(value == null ? "" : String(value)));
+        card.append(row);
+      }
+
+      listElement.append(card);
+    }
+  } catch (error) {
+    statusElement.textContent = error.message;
+  }
+}
+
+reloadButton.addEventListener("click", loadEvents);
+categorySelect.addEventListener("change", loadEvents);
+loadEvents();
+</script>
+</body>
+</html>
